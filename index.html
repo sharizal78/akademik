@@ -248,7 +248,8 @@ function renderAnalisisUjianSubjekChart(){
   let grid="";
   [0,20,40,60,80,100].forEach(v=>{
     const y=topM+plotH-(v/100)*plotH;
-    grid+=`<line x1="${leftM}" y1="${y.toFixed(1)}" x2="${leftM+plotW}" y2="${y.toFixed(1)}" stroke="currentColor" class="text-slate-200 dark:text-slate-700/80" stroke-dasharray="${0===v?"":"3 3"}" stroke-width="1"/><text x="${leftM-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" class="fill-slate-400 text-[10px] font-bold">${v}</text>`;
+    const is40=40===v;
+    grid+=`<line x1="${leftM}" y1="${y.toFixed(1)}" x2="${leftM+plotW}" y2="${y.toFixed(1)}" ${is40?'stroke="#ef4444" stroke-dasharray="6 4" stroke-width="1.5"':`stroke="currentColor" class="text-slate-200 dark:text-slate-700/80" stroke-dasharray="${0===v?"":"3 3"}" stroke-width="1"`}/><text x="${leftM-6}" y="${(y+3.5).toFixed(1)}" text-anchor="end" class="${is40?"fill-red-500 font-extrabold":"fill-slate-400 font-bold"} text-[10px]">${v}</text>`;
   });
   grid+=`<text x="${leftM-6}" y="13" text-anchor="end" class="fill-slate-400 text-[8.5px] font-bold uppercase">Markah</text>`;
   let bars="",xLabels="";
