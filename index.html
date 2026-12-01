@@ -90,12 +90,14 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{b
     labels.sort((a,b)=>a.cy-b.cy||a.cx-b.cx);
     const placed=[];
     const overlaps=(a,b)=>a.bx<b.bx+b.bw+2 && a.bx+a.bw+2>b.bx && a.by<b.by+b.bh+1.5 && a.by+a.bh+1.5>b.by;
-    const offsets=[0,-13,13,-26,26,-39,39,-52,52,-65,65];
+    const offsets=[0,-13,13,-26,26,-39,39,-52,52,-65,65,-78,78,-91,91,-104,104];
     labels.forEach(lbl=>{
+        const minY=lbl.low?r+2:27;
+        const maxY=lbl.low?238:r-2;
         let bestDy=0, found=!1;
         for(const dy of offsets){
             const cand={bx:lbl.bx,by:lbl.by+dy,bw:lbl.bw,bh:lbl.bh};
-            if(cand.by<27||cand.by+cand.bh>238)continue;
+            if(cand.by<minY||cand.by+cand.bh>maxY)continue;
             const hitLabel=placed.some(p=>overlaps(cand,p));
             const hitDot=pts.some(pt=>!(pt.cx===lbl.cx&&pt.cy===lbl.cy) && cand.bx<pt.cx+7 && cand.bx+cand.bw>pt.cx-7 && cand.by<pt.cy+7 && cand.by+cand.bh>pt.cy-7);
             if(!hitLabel&&!hitDot){bestDy=dy;found=!0;break;}
@@ -105,11 +107,15 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{b
                 for(const sign of [1,-1]){
                     const dy=sign*step*11;
                     const cand={bx:lbl.bx,by:lbl.by+dy,bw:lbl.bw,bh:lbl.bh};
-                    if(cand.by<27||cand.by+cand.bh>238)continue;
+                    if(cand.by<minY||cand.by+cand.bh>maxY)continue;
                     if(!placed.some(p=>overlaps(cand,p))){bestDy=dy;found=!0;break;}
                 }
                 if(found)break;
             }
+        }
+        if(!found){
+            const clampedBy=Math.max(minY,Math.min(maxY-lbl.bh,lbl.by));
+            bestDy=clampedBy-lbl.by;
         }
         lbl.ly+=bestDy;
         lbl.by+=bestDy;
